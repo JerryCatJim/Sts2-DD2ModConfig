@@ -352,15 +352,15 @@ public class Death : CustomMonsterModel, IGetDD2MonsterType
     }
     private RelicModel GetRandomDeathHeadReward(Player player)
     {
-        if (player == null) return ModelDb.Relic<DeathsHead>().ToMutable();
+        if (player == null) return ModelDb.Relic<DeathsHead_Respawn>().ToMutable();
 
         int index = player.PlayerRng.Rewards.NextInt(0, 3);
         return index switch
         {
-            0 => ModelDb.Relic<DeathsHead>().ToMutable(),
+            0 => ModelDb.Relic<DeathsHead_Respawn>().ToMutable(),
             1 => ModelDb.Relic<DeathsHead_Damage>().ToMutable(),
             2 => ModelDb.Relic<DeathsHead_Block>().ToMutable(),
-            _ => ModelDb.Relic<DeathsHead>().ToMutable(),
+            _ => ModelDb.Relic<DeathsHead_Respawn>().ToMutable(),
         };
     }
 }

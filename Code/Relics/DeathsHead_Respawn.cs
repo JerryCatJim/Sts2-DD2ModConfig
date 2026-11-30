@@ -9,7 +9,7 @@ using MegaCrit.Sts2.Core.Saves.Runs;
 namespace DD2ModConfig.Code.Relics;
 
 [Pool(typeof(DarkestDungeonRelicPool))]
-public class DeathsHead : DarkestDungeonRelicModel
+public class DeathsHead_Respawn : DeathsHeadBase
 {
     private bool _wasUsed;
 

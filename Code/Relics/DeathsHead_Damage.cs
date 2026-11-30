@@ -1,6 +1,5 @@
 using BaseLib.Utils;
 using DD2ModConfig.Code.Abstract;
-using DD2ModConfig.Code.Extensions;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Relics;
@@ -12,7 +11,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace DD2ModConfig.Code.Relics;
 
 [Pool(typeof(DarkestDungeonRelicPool))]
-public class DeathsHead_Damage : DarkestDungeonRelicModel
+public class DeathsHead_Damage : DeathsHeadBase
 {
     public override RelicRarity Rarity => RelicRarity.Ancient;
 
@@ -21,28 +20,6 @@ public class DeathsHead_Damage : DarkestDungeonRelicModel
         new DynamicVar("LowHealthPercent", 25m),
         new DynamicVar("AdditionalDamagePercent", 100m)
     ];
-
-    protected override string BigIconPath
-    {
-        get
-        {
-            return "deaths_head.png".RelicImagePath(CurrentModId);
-        }
-    }
-    public override string PackedIconPath
-    {
-        get
-        {
-            return BigIconPath;
-        }
-    }
-    protected override string PackedIconOutlinePath
-    {
-        get
-        {
-            return "deaths_head_outline.png".RelicImagePath(CurrentModId);
-        }
-    }
 
     public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
     {

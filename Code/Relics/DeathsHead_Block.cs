@@ -1,6 +1,5 @@
 using BaseLib.Utils;
 using DD2ModConfig.Code.Abstract;
-using DD2ModConfig.Code.Extensions;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Relics;
@@ -11,7 +10,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace DD2ModConfig.Code.Relics;
 
 [Pool(typeof(DarkestDungeonRelicPool))]
-public class DeathsHead_Block : DarkestDungeonRelicModel
+public class DeathsHead_Block : DeathsHeadBase
 {
     public override RelicRarity Rarity => RelicRarity.Ancient;
 
@@ -20,28 +19,6 @@ public class DeathsHead_Block : DarkestDungeonRelicModel
         new DynamicVar("LowHealthPercent", 25m),
         new BlockVar(13m, ValueProp.Unpowered)
     ];
-
-    protected override string BigIconPath
-    {
-        get
-        {
-            return "deaths_head.png".RelicImagePath(CurrentModId);
-        }
-    }
-    public override string PackedIconPath
-    {
-        get
-        {
-            return BigIconPath;
-        }
-    }
-    protected override string PackedIconOutlinePath
-    {
-        get
-        {
-            return "deaths_head_outline.png".RelicImagePath(CurrentModId);
-        }
-    }
 
     public override async Task AfterBlockCleared(Creature creature) //抄的HornCleat
     {

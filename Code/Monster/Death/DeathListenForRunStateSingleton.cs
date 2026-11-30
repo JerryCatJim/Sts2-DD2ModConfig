@@ -85,7 +85,7 @@ public class DeathListenForRunStateSingleton : CustomSingletonModel
             //优化一下死神出现次数的计数逻辑 ：改为取房间内拥有死神之颅数量最多的玩家的死神之颅拥有数(因为击败一次死神掉一个这个遗物)
             //以便中途关闭游戏后再打开游戏进程可以正确计数
             //潜在问题：如果击败死神后没拾取其遗物，退出进程后重进游戏会少次数（但应该不会有人不捡吧？实在不想搞个空的纯计数遗物SaveProperty了）
-            DeathAppearTime = CombatState?.Players.Max((Player p) => p.Relics.Count((RelicModel r) => r is DeathsHead)) ?? 0;
+            DeathAppearTime = CombatState?.Players.Max((Player p) => p.Relics.Count((RelicModel r) => r is DeathsHeadBase)) ?? 0;
 
             IsDeathExistingInCombat = CombatState?.HittableEnemies.Any((Creature c) => c.IsMonster && c.Monster is Death) ?? false;
 
